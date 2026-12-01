@@ -37,3 +37,27 @@
   200-character rule.
 - `python3 main.py` re-run after each edit: identical output both times —
   the entry line plus "(150 characters)".
+
+## Fix — run_completes — 1 Dec 2026, ~21:30 WIB
+
+- Submission 01a231fe-9176-7480-b9c7-c1ef4b0693cb was rejected by the server
+  on one check only: `run_completes`. The program exited with code 1 in the
+  grader because `main.py` wrote `entry.txt` to a relative path (the current
+  working directory), but the grader runs it with cwd `/` on a read-only
+  filesystem. The competition RULES.txt requires the program to write one
+  text to `/output/entry.txt`.
+- Fix, two separate targeted edits, entry sentence untouched:
+  (1) replaced the relative `open("entry.txt", ...)` write with
+  `os.makedirs("/output", exist_ok=True)`, a write of ENTRY + newline to
+  `/output/entry.txt`, then `os.chmod(..., 0o644)`; (2) added a round-trip
+  verification — re-read `/output/entry.txt` and assert its content equals
+  ENTRY + newline — and updated the module docstring to say it saves to
+  `/output/entry.txt`.
+- Verification: `python3 main.py` run from a read-only working directory
+  (`/tmp/ro-cwd`, mode 555) exits 0 and prints the entry line plus
+  "(150 characters)"; `/output/entry.txt` holds exactly the entry line +
+  newline (151 bytes = 150 characters + newline) with mode 0644. A final
+  run from the entry directory gives identical output, and the entry line is
+  unchanged.
+- No repo, kit, bundle, or submit was done in this fix run; re-submit is
+  left to the top-level scheduled run.
