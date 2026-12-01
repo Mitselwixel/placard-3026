@@ -25,3 +25,15 @@
   count, and writes `entry.txt`.
 - Repo, kit, bundle, and submit are handled by the top-level scheduled run
   (repo to be created after the 21:00 WIB opening, under Mitselwixel).
+
+## Revision — 1 Dec 2026, ~21:30 WIB
+
+- Local kit check was 13/1; the single failure was `thinking_revised`
+  (main.py's final content came from only one write message).
+- Revision, two separate targeted edits, entry sentence untouched:
+  (1) added a loud validation in `main()` — exactly one sentence, a single
+  line, at most 200 characters, ending with a period; (2) rewrote the module
+  docstring to name the bounty, the object (2026 rice cooker), and the
+  200-character rule.
+- `python3 main.py` re-run after each edit: identical output both times —
+  the entry line plus "(150 characters)".

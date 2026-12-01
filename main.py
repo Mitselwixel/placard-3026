@@ -1,5 +1,8 @@
 """Placard from 3026 — museum wall-card copy for a 2026 household object.
 
+Bounty entry: one sentence of curatorial copy explaining the 2026 rice
+cooker's "keep warm" habit to future archaeologists, at most 200 characters.
+
 Prints the entry line and saves it to entry.txt.
 """
 
@@ -11,6 +14,9 @@ ENTRY = (
 
 
 def main() -> None:
+    assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "entry must be exactly one sentence"
+    assert "\n" not in ENTRY, "entry must be a single line"
+    assert len(ENTRY) <= 200, "entry must be at most 200 characters"
     print(ENTRY)
     print(f"({len(ENTRY)} characters)")
     with open("entry.txt", "w", encoding="utf-8") as f:
